@@ -1,0 +1,1204 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JobConnect | Temukan Kariermu</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #101D38;
+    --blue: #2563EB;
+    --light: #F5F8FF;
+    --text: #26344D;
+    --muted: #718096;
+    --border: #E5EAF2;
+    --success: #15803D;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background: white;
+}
+
+body.modal-open { overflow: hidden; }
+
+.container {
+    width: min(1160px, 90%);
+    margin: auto;
+}
+
+a { text-decoration: none; }
+
+button, input, select, textarea {
+    font-family: inherit;
+}
+
+button { cursor: pointer; }
+
+header {
+    height: 75px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: white;
+}
+
+.navbar {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--navy);
+}
+
+.logo span { color: var(--blue); }
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #536178;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.nav-links a:hover { color: var(--blue); }
+
+.btn {
+    display: inline-block;
+    padding: 12px 19px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: .2s;
+}
+
+.btn-primary {
+    background: var(--blue);
+    color: white;
+}
+
+.btn-primary:hover { background: #1D4ED8; }
+
+.btn-outline {
+    border: 1px solid var(--border);
+    color: var(--navy);
+    background: white;
+}
+
+.btn-outline:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+.hero {
+    padding: 85px 0;
+    background: linear-gradient(120deg, #F7FAFF, #EDF3FF);
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.label {
+    display: inline-block;
+    background: #E4EDFF;
+    color: var(--blue);
+    padding: 8px 13px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 55px);
+    line-height: 1.15;
+    color: var(--navy);
+    margin: 22px 0;
+    letter-spacing: -2px;
+}
+
+.hero h1 span { color: var(--blue); }
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+    max-width: 530px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+}
+
+.preview {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 15px 40px #101D3810;
+}
+
+.preview h3 {
+    font-size: 15px;
+    color: var(--navy);
+    margin-bottom: 20px;
+}
+
+.preview-job {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.preview-job:last-child { border: none; }
+
+.company-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: #EAF1FF;
+    color: var(--blue);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+.preview-job strong {
+    font-size: 12px;
+    display: block;
+}
+
+.preview-job small {
+    color: var(--muted);
+    font-size: 10px;
+    display: block;
+    margin-top: 5px;
+}
+
+section { padding: 75px 0; }
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    font-size: 30px;
+    color: var(--navy);
+    margin: 13px 0;
+}
+
+.section-title p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.search-box {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr auto;
+    gap: 12px;
+    background: white;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    box-shadow: 0 10px 30px #101D3809;
+}
+
+.field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    background: white;
+    color: var(--text);
+    font-size: 12px;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: var(--blue);
+}
+
+.search-box button { align-self: end; }
+
+.jobs-section { background: #FAFBFE; }
+
+.jobs-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 35px 0 20px;
+}
+
+.jobs-heading h3 {
+    color: var(--navy);
+    font-size: 21px;
+}
+
+.jobs-heading p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.job-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.job-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 21px;
+    transition: .2s;
+}
+
+.job-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px #101D3810;
+}
+
+.job-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.job-top h3 {
+    font-size: 14px;
+    color: var(--navy);
+}
+
+.job-top small {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 18px 0;
+}
+
+.tags span {
+    background: #F1F5F9;
+    color: #536178;
+    padding: 7px 9px;
+    border-radius: 6px;
+    font-size: 10px;
+}
+
+.job-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    min-height: 60px;
+}
+
+.job-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.job-bottom small {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.detail-btn {
+    border: none;
+    background: none;
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.detail-btn:hover { color: #1D4ED8; }
+
+.empty {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 35px;
+    color: var(--muted);
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    font-size: 13px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.info-card {
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 13px;
+}
+
+.info-number {
+    color: var(--blue);
+    font-weight: 800;
+    font-size: 13px;
+}
+
+.info-card h3 {
+    color: var(--navy);
+    font-size: 16px;
+    margin: 17px 0 10px;
+}
+
+.info-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.step {
+    border-top: 2px solid #DCE7F8;
+    padding-top: 20px;
+}
+
+.step strong {
+    color: var(--blue);
+    font-size: 11px;
+}
+
+.step h3 {
+    color: var(--navy);
+    margin: 12px 0;
+    font-size: 16px;
+}
+
+.step p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.cta {
+    background: var(--navy);
+    color: white;
+    border-radius: 18px;
+    padding: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.cta h2 { font-size: 27px; margin-bottom: 10px; }
+.cta p { color: #CBD5E1; font-size: 12px; }
+.cta .btn { background: white; color: var(--navy); }
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 0;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #081226A8;
+    z-index: 30;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.show { display: flex; }
+
+.modal-content {
+    background: white;
+    width: min(540px, 100%);
+    max-height: 90vh;
+    overflow: auto;
+    border-radius: 16px;
+    padding: 28px;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    right: 17px;
+    top: 15px;
+    border: none;
+    background: #F1F5F9;
+    border-radius: 7px;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.modal-content h2 {
+    color: var(--navy);
+    margin: 15px 0 8px;
+    padding-right: 25px;
+}
+
+.modal-content h4 {
+    margin: 18px 0 7px;
+    color: var(--navy);
+    font-size: 13px;
+}
+
+.modal-content p,
+.modal-content li {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.modal-content ul {
+    padding-left: 19px;
+}
+
+.modal-content .btn {
+    margin-top: 20px;
+}
+
+.application-form {
+    display: none;
+    margin-top: 20px;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+}
+
+.application-form.show { display: block; }
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px;
+    font-size: 12px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--blue);
+}
+
+.form-group textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.form-note {
+    font-size: 10px !important;
+    margin-top: 6px;
+}
+
+.success-message {
+    display: none;
+    text-align: center;
+    padding: 30px 10px;
+}
+
+.success-message.show { display: block; }
+
+.success-icon {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 15px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #DCFCE7;
+    color: var(--success);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: var(--navy);
+    color: white;
+    padding: 14px 20px;
+    border-radius: 9px;
+    font-size: 12px;
+    z-index: 50;
+    display: none;
+    box-shadow: 0 8px 25px #101D3830;
+}
+
+.toast.show { display: block; }
+
+@media(max-width: 1000px) {
+    .search-box {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 850px) {
+    .hero-content { grid-template-columns: 1fr; }
+    .job-grid, .card-grid { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { display: none; }
+}
+
+@media(max-width: 560px) {
+    .job-grid, .card-grid, .steps { grid-template-columns: 1fr; }
+    .search-box { grid-template-columns: 1fr; }
+    .cta { flex-direction: column; align-items: flex-start; padding: 30px; }
+    .footer-content { flex-direction: column; }
+    .jobs-heading { align-items: flex-start; }
+    .modal-content { padding: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container navbar">
+        <a href="#" class="logo">Job<span>Connect</span></a>
+
+        <nav class="nav-links">
+            <a href="#lowongan">Cari Lowongan</a>
+            <a href="#keunggulan">Keunggulan</a>
+            <a href="#cara-kerja">Cara Kerja</a>
+        </nav>
+
+        <a href="#lowongan" class="btn btn-primary">Cari Pekerjaan</a>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container hero-content">
+        <div>
+            <span class="label">PLATFORM PENCARIAN KERJA</span>
+
+            <h1>Temukan pekerjaan yang <span>sesuai</span> dengan potensimu.</h1>
+
+            <p>
+                JobConnect membantu kamu menemukan peluang karier melalui
+                informasi lowongan kerja yang terstruktur, pencarian praktis,
+                dan proses lamaran online.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#lowongan" class="btn btn-primary">Temukan Lowongan</a>
+                <a href="#cara-kerja" class="btn btn-outline">Pelajari Selengkapnya</a>
+            </div>
+        </div>
+
+        <div class="preview">
+            <h3>Contoh rekomendasi lowongan</h3>
+
+            <div class="preview-job">
+                <div class="company-icon">N</div>
+                <div>
+                    <strong>Junior Web Developer</strong>
+                    <small>Nusa Teknologi · Bandung</small>
+                </div>
+            </div>
+
+            <div class="preview-job">
+                <div class="company-icon">A</div>
+                <div>
+                    <strong>Staff Administrasi</strong>
+                    <small>Aruna Group · Tasikmalaya</small>
+                </div>
+            </div>
+
+            <div class="preview-job">
+                <div class="company-icon">K</div>
+                <div>
+                    <strong>Graphic Designer</strong>
+                    <small>Kreasi Digital · Remote</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="lowongan" class="jobs-section">
+    <div class="container">
+        <div class="section-title">
+            <span class="label">PENCARIAN LOWONGAN</span>
+            <h2>Temukan peluang kariermu</h2>
+            <p>Gunakan filter untuk menemukan lowongan yang sesuai dengan kebutuhanmu.</p>
+        </div>
+
+        <div class="search-box">
+            <div class="field">
+                <label for="keyword">Kata kunci</label>
+                <input id="keyword" type="search" placeholder="Contoh: Web Developer">
+            </div>
+
+            <div class="field">
+                <label for="location">Lokasi</label>
+                <select id="location">
+                    <option value="">Semua lokasi</option>
+                    <option value="Bandung">Bandung</option>
+                    <option value="Tasikmalaya">Tasikmalaya</option>
+                    <option value="Remote">Remote</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="type">Jenis pekerjaan</label>
+                <select id="type">
+                    <option value="">Semua jenis</option>
+                    <option value="Full-time">Full-time</option>
+                    <option value="Internship">Internship</option>
+                    <option value="Remote">Remote</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="category">Kategori</label>
+                <select id="category">
+                    <option value="">Semua kategori</option>
+                    <option value="Teknologi">Teknologi</option>
+                    <option value="Administrasi">Administrasi</option>
+                    <option value="Kreatif">Kreatif</option>
+                    <option value="Pemasaran">Pemasaran</option>
+                </select>
+            </div>
+
+            <button class="btn btn-primary" onclick="filterJobs()">Cari</button>
+        </div>
+
+        <div class="jobs-heading">
+            <div>
+                <h3>Daftar lowongan kerja</h3>
+                <p id="resultCount" aria-live="polite"></p>
+            </div>
+            <button class="detail-btn" onclick="resetJobs()">Reset Filter</button>
+        </div>
+
+        <div class="job-grid" id="jobGrid"></div>
+    </div>
+</section>
+
+<section id="keunggulan">
+    <div class="container">
+        <div class="section-title">
+            <span class="label">KEUNGGULAN</span>
+            <h2>Mencari kerja jadi lebih terarah</h2>
+            <p>JobConnect menyediakan fitur untuk membantu proses pencarian dan pengajuan lamaran.</p>
+        </div>
+
+        <div class="card-grid">
+            <div class="info-card">
+                <span class="info-number">01</span>
+                <h3>Pencarian dan Filter</h3>
+                <p>Temukan lowongan berdasarkan kata kunci, lokasi, kategori, dan jenis pekerjaan.</p>
+            </div>
+
+            <div class="info-card">
+                <span class="info-number">02</span>
+                <h3>Informasi Lowongan</h3>
+                <p>Lihat informasi posisi, perusahaan, deskripsi pekerjaan, dan kualifikasi.</p>
+            </div>
+
+            <div class="info-card">
+                <span class="info-number">03</span>
+                <h3>Pengajuan Lamaran</h3>
+                <p>Unggah CV dan ajukan lamaran melalui fitur yang tersedia di platform.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="cara-kerja" style="background:#F8FAFF">
+    <div class="container">
+        <div class="section-title">
+            <span class="label">CARA KERJA</span>
+            <h2>Mulai langkah kariermu</h2>
+            <p>Ikuti tiga langkah sederhana untuk memanfaatkan layanan JobConnect.</p>
+        </div>
+
+        <div class="steps">
+            <div class="step">
+                <strong>LANGKAH 01</strong>
+                <h3>Buat Akun</h3>
+                <p>Daftar sebagai pencari kerja dan lengkapi informasi profilmu.</p>
+            </div>
+
+            <div class="step">
+                <strong>LANGKAH 02</strong>
+                <h3>Cari Lowongan</h3>
+                <p>Pilih lowongan berdasarkan minat dan kualifikasi yang kamu miliki.</p>
+            </div>
+
+            <div class="step">
+                <strong>LANGKAH 03</strong>
+                <h3>Kirim Lamaran</h3>
+                <p>Unggah CV, ajukan lamaran, dan pantau status melalui akunmu.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="cta">
+            <div>
+                <h2>Siap menemukan peluang baru?</h2>
+                <p>Mulai jelajahi informasi lowongan kerja melalui JobConnect.</p>
+            </div>
+            <a href="#lowongan" class="btn">Cari Lowongan Sekarang</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container footer-content">
+        <a href="#" class="logo">Job<span>Connect</span></a>
+        <p>© 2026 JobConnect. Platform Informasi dan Pencarian Lowongan Kerja.</p>
+    </div>
+</footer>
+
+<!-- MODAL DETAIL DAN LAMARAN -->
+<div class="modal" id="jobModal" onclick="handleModalBackdrop(event)">
+    <div class="modal-content">
+        <button class="close" onclick="closeModal()" aria-label="Tutup">&times;</button>
+
+        <div id="modalBody"></div>
+
+        <button class="btn btn-primary" id="applyButton" onclick="showApplicationForm()">
+            Ajukan Lamaran
+        </button>
+
+        <form class="application-form" id="applicationForm" onsubmit="submitApplication(event)">
+            <h4>Formulir Pengajuan Lamaran</h4>
+            <p>Lengkapi data berikut untuk mengajukan lamaran pada posisi ini.</p>
+
+            <div class="form-group">
+                <label for="applicantName">Nama Lengkap</label>
+                <input type="text" id="applicantName" placeholder="Masukkan nama lengkap" required>
+            </div>
+
+            <div class="form-group">
+                <label for="applicantEmail">Email</label>
+                <input type="email" id="applicantEmail" placeholder="nama@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="applicantPhone">Nomor WhatsApp</label>
+                <input type="tel" id="applicantPhone" placeholder="Contoh: 081234567890" required>
+            </div>
+
+            <div class="form-group">
+                <label for="applicantCV">Upload CV</label>
+                <input type="file" id="applicantCV" accept=".pdf,.doc,.docx" required>
+                <p class="form-note">Format PDF, DOC, atau DOCX. Maksimal ukuran file 5 MB.</p>
+            </div>
+
+            <div class="form-group">
+                <label for="applicantMessage">Pesan atau Perkenalan Singkat</label>
+                <textarea id="applicantMessage" placeholder="Ceritakan secara singkat alasan kamu tertarik pada posisi ini."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%">
+                Kirim Lamaran
+            </button>
+
+            <button type="button" class="btn btn-outline" style="width:100%;margin-top:10px" onclick="hideApplicationForm()">
+                Kembali ke Detail
+            </button>
+        </form>
+
+        <div class="success-message" id="successMessage">
+            <div class="success-icon">✓</div>
+            <h2>Lamaran Berhasil Dikirim!</h2>
+            <p>
+                Terima kasih telah menggunakan JobConnect.
+                Pengajuan lamaranmu berhasil disimulasikan.
+            </p>
+            <p style="margin-top:10px">
+                Pada sistem utama, lamaran akan tersimpan dan dapat dipantau melalui dashboard pencari kerja.
+            </p>
+            <button class="btn btn-primary" onclick="closeModal()">Selesai</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const jobs = [
+    {
+        id: 1,
+        title: "Junior Web Developer",
+        company: "Nusa Teknologi",
+        logo: "N",
+        location: "Bandung",
+        type: "Full-time",
+        category: "Teknologi",
+        description: "Membantu pengembangan dan pemeliharaan website perusahaan bersama tim developer.",
+        tasks: [
+            "Mengembangkan tampilan dan fitur website.",
+            "Melakukan pengujian sederhana.",
+            "Berkolaborasi dengan tim pengembangan."
+        ],
+        qualifications: [
+            "Memahami HTML, CSS, dan JavaScript.",
+            "Memiliki dasar PHP menjadi nilai tambah.",
+            "Mampu bekerja sama dalam tim."
+        ]
+    },
+    {
+        id: 2,
+        title: "Staff Administrasi",
+        company: "Aruna Group",
+        logo: "A",
+        location: "Tasikmalaya",
+        type: "Full-time",
+        category: "Administrasi",
+        description: "Mendukung kegiatan administrasi dan pengelolaan dokumen operasional perusahaan.",
+        tasks: [
+            "Mengelola dokumen dan data.",
+            "Membuat rekap administrasi.",
+            "Membantu kegiatan operasional."
+        ],
+        qualifications: [
+            "Mampu mengoperasikan aplikasi perkantoran.",
+            "Teliti dan komunikatif.",
+            "Mampu mengelola dokumen dengan rapi."
+        ]
+    },
+    {
+        id: 3,
+        title: "Graphic Designer",
+        company: "Kreasi Digital",
+        logo: "K",
+        location: "Remote",
+        type: "Remote",
+        category: "Kreatif",
+        description: "Membuat materi visual digital untuk kebutuhan promosi dan komunikasi brand.",
+        tasks: [
+            "Membuat desain konten digital.",
+            "Menyesuaikan desain dengan identitas brand.",
+            "Melakukan revisi desain."
+        ],
+        qualifications: [
+            "Memahami dasar desain visual.",
+            "Menguasai Figma atau aplikasi desain sejenis.",
+            "Memiliki portofolio menjadi nilai tambah."
+        ]
+    },
+    {
+        id: 4,
+        title: "Digital Marketing Intern",
+        company: "Arah Media",
+        logo: "M",
+        location: "Bandung",
+        type: "Internship",
+        category: "Pemasaran",
+        description: "Mendukung kegiatan pemasaran digital dan pengelolaan konten media sosial.",
+        tasks: [
+            "Membantu perencanaan konten.",
+            "Memantau performa kampanye.",
+            "Menyusun laporan sederhana."
+        ],
+        qualifications: [
+            "Tertarik pada pemasaran digital.",
+            "Memahami media sosial.",
+            "Kreatif dan komunikatif."
+        ]
+    }
+];
+
+let selectedJob = null;
+
+function renderJobs(data) {
+    const grid = document.getElementById("jobGrid");
+
+    grid.innerHTML = data.length ? data.map(job => `
+        <div class="job-card">
+            <div class="job-top">
+                <div class="company-icon">${job.logo}</div>
+                <div>
+                    <h3>${job.title}</h3>
+                    <small>${job.company}</small>
+                </div>
+            </div>
+
+            <div class="tags">
+                <span>${job.location}</span>
+                <span>${job.type}</span>
+                <span>${job.category}</span>
+            </div>
+
+            <p>${job.description}</p>
+
+            <div class="job-bottom">
+                <small>Contoh lowongan</small>
+                <button class="detail-btn" onclick="showDetail(${job.id})">
+                    Lihat Detail
+                </button>
+            </div>
+        </div>
+    `).join("") : `
+        <div class="empty">
+            Lowongan tidak ditemukan. Coba ubah filter pencarian.
+        </div>
+    `;
+
+    document.getElementById("resultCount").textContent =
+        `Menampilkan ${data.length} dari ${jobs.length} contoh lowongan`;
+}
+
+function filterJobs() {
+    const keyword = document.getElementById("keyword").value.trim().toLowerCase();
+    const location = document.getElementById("location").value;
+    const type = document.getElementById("type").value;
+    const category = document.getElementById("category").value;
+
+    const filtered = jobs.filter(job => {
+        const searchable = (
+            job.title + " " +
+            job.company + " " +
+            job.category + " " +
+            job.description
+        ).toLowerCase();
+
+        return searchable.includes(keyword) &&
+            (!location || job.location === location) &&
+            (!type || job.type === type) &&
+            (!category || job.category === category);
+    });
+
+    renderJobs(filtered);
+}
+
+function resetJobs() {
+    document.getElementById("keyword").value = "";
+    document.getElementById("location").value = "";
+    document.getElementById("type").value = "";
+    document.getElementById("category").value = "";
+
+    renderJobs(jobs);
+}
+
+function showDetail(id) {
+    selectedJob = jobs.find(item => item.id === id);
+
+    if (!selectedJob) return;
+
+    document.getElementById("modalBody").innerHTML = `
+        <span class="label">${selectedJob.category}</span>
+        <h2>${selectedJob.title}</h2>
+        <p>${selectedJob.company} · ${selectedJob.location} · ${selectedJob.type}</p>
+
+        <h4>Deskripsi Pekerjaan</h4>
+        <p>${selectedJob.description}</p>
+
+        <h4>Tanggung Jawab</h4>
+        <ul>
+            ${selectedJob.tasks.map(item => `<li>${item}</li>`).join("")}
+        </ul>
+
+        <h4>Kualifikasi</h4>
+        <ul>
+            ${selectedJob.qualifications.map(item => `<li>${item}</li>`).join("")}
+        </ul>
+
+        <p style="margin-top:15px">
+            Informasi ini merupakan data contoh tampilan JobConnect.
+        </p>
+    `;
+
+    document.getElementById("applicationForm").classList.remove("show");
+    document.getElementById("successMessage").classList.remove("show");
+    document.getElementById("applyButton").style.display = "inline-block";
+
+    openModal();
+}
+
+function showApplicationForm() {
+    if (!selectedJob) return;
+
+    document.getElementById("applicationForm").classList.add("show");
+    document.getElementById("applyButton").style.display = "none";
+
+    document.getElementById("applicationForm").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function hideApplicationForm() {
+    document.getElementById("applicationForm").classList.remove("show");
+    document.getElementById("applyButton").style.display = "inline-block";
+}
+
+function submitApplication(event) {
+    event.preventDefault();
+
+    const cvInput = document.getElementById("applicantCV");
+    const file = cvInput.files[0];
+
+    if (!file) {
+        showToast("Silakan unggah CV terlebih dahulu.");
+        return;
+    }
+
+    const allowedTypes = [
+        "application/pdf",
+        "application/msword",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    ];
+
+    const allowedExtensions = /\.(pdf|doc|docx)$/i;
+
+    if (!allowedTypes.includes(file.type) && !allowedExtensions.test(file.name)) {
+        showToast("Format CV harus PDF, DOC, atau DOCX.");
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        showToast("Ukuran CV maksimal 5 MB.");
+        return;
+    }
+
+    document.getElementById("applicationForm").classList.remove("show");
+    document.getElementById("modalBody").style.display = "none";
+    document.getElementById("applyButton").style.display = "none";
+    document.getElementById("successMessage").classList.add("show");
+}
+
+function openModal() {
+    document.getElementById("jobModal").classList.add("show");
+    document.body.classList.add("modal-open");
+}
+
+function closeModal() {
+    document.getElementById("jobModal").classList.remove("show");
+    document.body.classList.remove("modal-open");
+
+    document.getElementById("modalBody").style.display = "block";
+    document.getElementById("applicationForm").classList.remove("show");
+    document.getElementById("successMessage").classList.remove("show");
+    document.getElementById("applyButton").style.display = "inline-block";
+
+    document.getElementById("applicationForm").reset();
+}
+
+function handleModalBackdrop(event) {
+    if (event.target === document.getElementById("jobModal")) {
+        closeModal();
+    }
+}
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 3000);
+}
+
+document.getElementById("keyword").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        filterJobs();
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeModal();
+    }
+});
+
+renderJobs(jobs);
+</script>
+
+</body>
+</html>
